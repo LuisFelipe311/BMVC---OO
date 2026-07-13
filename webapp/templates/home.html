@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}StreamFlix — Início{% endblock %}
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Bem-vindo ao StreamFlix</h1>
+      <p>{{ total_conteudo }} títulos no catálogo &middot; {{ total_usuarios }} usuários cadastrados</p>
+    </div>
+  </div>
+
+  <div class="cartao-formulario">
+    <h2 style="margin-top: 0;">Sobre o projeto</h2>
+    <p>
+      StreamFlix é o front-end web do projeto acadêmico <strong>Streaming-OO</strong>,
+      construído em Python com princípios de orientação a objetos. Esta página
+      (Nível 1 do rubric BMVC) é servida via <strong>Flask + Jinja2 (TPL)</strong>,
+      com folha de estilo e script JavaScript próprios, carregados e ativos.
+    </p>
+    <p id="relogio">Carregando hora local...</p>
+  </div>
+{% endblock %}

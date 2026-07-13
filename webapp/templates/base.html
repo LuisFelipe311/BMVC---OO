@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block titulo %}StreamFlix{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="perfuracao"></div>
+  <header class="topo">
+    <nav class="barra-nav">
+      <a class="marca" href="{{ url_for('home.index') }}">STREAMFLIX</a>
+      <div class="nav-links">
+        <a href="{{ url_for('home.index') }}">Início</a>
+        <a href="{{ url_for('catalogo.listar') }}">Catálogo</a>
+        <a href="{{ url_for('usuarios.listar') }}">Usuários</a>
+      </div>
+    </nav>
+  </header>
+  <div class="perfuracao"></div>
+
+  <main>
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% if mensagens %}
+        {% for categoria, mensagem in mensagens %}
+          <div class="alerta alerta-{{ 'erro' if categoria == 'erro' else 'sucesso' }}">{{ mensagem }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    StreamFlix &mdash; projeto acadêmico BMVC (Streaming-OO) &middot; Nível 2: CRUD completo
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/relogio.js') }}"></script>
+</body>
+</html>

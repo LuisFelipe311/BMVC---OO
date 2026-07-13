@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}{{ conteudo.titulo }} — StreamFlix{% endblock %}
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <div>
+      <span class="selo-tipo">{{ conteudo.__class__.__name__ }}</span>
+      <h1>{{ conteudo.titulo }}</h1>
+      <p>{{ conteudo.ano }} &middot; {{ conteudo.genero }} &middot; <span class="avaliacao">&#9733; {{ conteudo.avaliacao }}</span></p>
+      {% if conteudo.__class__.__name__ == "Documentario" %}
+        <p>Dirigido por {{ conteudo.diretor }}</p>
+      {% elif conteudo.__class__.__name__ == "Filme" %}
+        <p>{{ conteudo.duracao_minutos }} minutos</p>
+      {% endif %}
+    </div>
+    <a class="botao botao-fantasma" href="{{ url_for('catalogo.editar', conteudo_id=conteudo.id) }}">Editar</a>
+  </div>
+
+  <div class="acoes" style="margin-bottom: 1.75rem;">
+    <form method="post" action="{{ url_for('catalogo.excluir', conteudo_id=conteudo.id) }}"
+          onsubmit="return confirm('Remover \'{{ conteudo.titulo }}\' do catálogo?');">
+      <button class="botao botao-perigo" type="submit">Excluir</button>
+    </form>
+  </div>
+
+  {% if conteudo.__class__.__name__ == "Serie" %}
+    <h2 style="font-family: var(--fonte-marquee); letter-spacing: 0.03em; font-size: 1.4rem;">Episódios</h2>
+    {% if conteudo.episodios %}
+      <table class="tabela" style="margin-bottom: 1.5rem;">
+        <thead>
+          <tr><th>#</th><th>Título</th><th>Duração</th></tr>
+        </thead>
+        <tbody>
+          {% for ep in conteudo.episodios %}
+            <tr>
+              <td>{{ ep.numero }}</td>
+              <td>{{ ep.titulo }}</td>
+              <td>{{ ep.duracao_minutos }} min</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="vazio">Nenhum episódio cadastrado ainda.</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('catalogo.adicionar_episodio', conteudo_id=conteudo.id) }}"
+          class="cartao-formulario">
+      <div class="campo">
+        <label for="titulo_episodio">Título do novo episódio</label>
+        <input type="text" id="titulo_episodio" name="titulo_episodio" required />
+      </div>
+      <div class="campo">
+        <label for="duracao_episodio">Duração (minutos)</label>
+        <input type="number" id="duracao_episodio" name="duracao_episodio" required />
+      </div>
+      <button class="botao botao-destaque" type="submit">Adicionar episódio</button>
+    </form>
+  {% endif %}
+{% endblock %}

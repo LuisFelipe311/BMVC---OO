@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo — StreamFlix{% endblock %}
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Catálogo</h1>
+      <p>{{ catalogo|length }} título(s){% if tipo_filtro %} filtrando por {{ tipo_filtro }}{% endif %}</p>
+    </div>
+    <a class="botao botao-destaque" href="{{ url_for('catalogo.novo') }}">+ Novo conteúdo</a>
+  </div>
+
+  <div class="nav-links" style="margin-bottom: 1.5rem;">
+    <a href="{{ url_for('catalogo.listar') }}" class="{{ 'ativo' if not tipo_filtro }}">Todos</a>
+    <a href="{{ url_for('catalogo.listar', tipo='Filme') }}" class="{{ 'ativo' if tipo_filtro == 'Filme' }}">Filmes</a>
+    <a href="{{ url_for('catalogo.listar', tipo='Serie') }}" class="{{ 'ativo' if tipo_filtro == 'Serie' }}">Séries</a>
+    <a href="{{ url_for('catalogo.listar', tipo='Documentario') }}" class="{{ 'ativo' if tipo_filtro == 'Documentario' }}">Documentários</a>
+  </div>
+
+  {% if catalogo %}
+    <div class="grade-catalogo">
+      {% for conteudo in catalogo %}
+        <div class="cartao">
+          <span class="selo-tipo">{{ conteudo.__class__.__name__ }}</span>
+          <h3>{{ conteudo.titulo }}</h3>
+          <p class="meta">{{ conteudo.ano }} &middot; {{ conteudo.genero }}</p>
+          <span class="avaliacao">&#9733; {{ conteudo.avaliacao }}</span>
+          <div class="acoes">
+            <a class="botao botao-fantasma botao-pequeno" href="{{ url_for('catalogo.detalhe', conteudo_id=conteudo.id) }}">Detalhes</a>
+            <a class="botao botao-fantasma botao-pequeno" href="{{ url_for('catalogo.editar', conteudo_id=conteudo.id) }}">Editar</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vazio">Nenhum título encontrado para esse filtro.</div>
+  {% endif %}
+{% endblock %}

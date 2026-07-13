@@ -1,0 +1,29 @@
+"""App factory do StreamFlix — versão Nível 3 (login e páginas restritas)."""
+
+import os
+
+from flask import Flask
+
+from .auth import usuario_atual
+from .blueprints.auth_bp import bp as auth_bp
+from .blueprints.catalogo import bp as catalogo_bp
+from .blueprints.conta import bp as conta_bp
+from .blueprints.home import bp as home_bp
+from .blueprints.usuarios import bp as usuarios_bp
+
+
+def create_app() -> Flask:
+    app = Flask(__name__)
+    app.secret_key = os.environ.get("STREAMFLIX_SECRET_KEY", "chave-de-desenvolvimento-streamflix")
+
+    app.register_blueprint(home_bp)
+    app.register_blueprint(catalogo_bp)
+    app.register_blueprint(usuarios_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(conta_bp)
+
+    @app.context_processor
+    def injetar_contexto():
+        return {"usuario_logado": usuario_atual()}
+
+    return app

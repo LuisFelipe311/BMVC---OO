@@ -11,7 +11,7 @@
   {% if usuarios %}
     <table class="tabela">
       <thead>
-        <tr><th>Nome</th><th>E-mail</th><th>Gênero favorito</th><th>Plano</th><th></th></tr>
+        <tr><th>Nome</th><th>E-mail</th><th>Gênero favorito</th><th>Plano</th><th>Favoritos</th><th></th></tr>
       </thead>
       <tbody>
         {% for u in usuarios %}
@@ -20,6 +20,7 @@
             <td>{{ u.email }}</td>
             <td>{{ u.genero_favorito }}</td>
             <td><span class="plano-selo">{{ u.assinatura.plano.value }}</span></td>
+            <td>{{ u.favoritos.listar()|length }}</td>
             <td>
               <div class="acoes">
                 <a class="botao botao-fantasma botao-pequeno" href="{{ url_for('usuarios.editar', usuario_id=u.id) }}">Editar</a>

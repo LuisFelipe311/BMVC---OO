@@ -3,7 +3,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from streaming.Models import PlanoAssinatura
 
 from ..auth import login_required, usuario_atual
-from ..extensions import servico
+from ..extensions import hub, servico
 
 bp = Blueprint("usuarios", __name__, url_prefix="/usuarios")
 
@@ -44,6 +44,7 @@ def editar(usuario_id):
 
     servico.atualizar_usuario(usuario, nome, email, genero_favorito)
     servico.assinar_plano(usuario, PlanoAssinatura(plano))
+    hub.broadcast("usuario_atualizado", {"nome": usuario.nome})
     flash(f'Usuário "{usuario.nome}" atualizado.', "sucesso")
     return redirect(url_for("usuarios.listar"))
 
@@ -62,5 +63,6 @@ def excluir(usuario_id):
 
     nome = usuario.nome
     servico.remover_usuario(usuario)
+    hub.broadcast("usuario_removido", {"nome": nome})
     flash(f'Usuário "{nome}" removido.', "sucesso")
     return redirect(url_for("usuarios.listar"))

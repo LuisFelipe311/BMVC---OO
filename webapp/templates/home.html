@@ -9,13 +9,35 @@
     <a class="botao botao-destaque" href="{{ url_for('catalogo.listar') }}">Ver catálogo completo</a>
   </div>
 
-  <div class="cartao-formulario">
-    <h2 style="margin-top: 0;">Sobre o projeto</h2>
-    <p>
-      StreamFlix é o front-end web do projeto acadêmico <strong>Streaming-OO</strong>.
-      Este é o Nível 2 do rubric BMVC: CRUD completo (criar, listar, editar e
-      excluir) de conteúdos e usuários, em páginas HTML/TPL com CSS e JS ativos.
-    </p>
-    <p id="relogio">Carregando hora local...</p>
+  <div class="painel-ao-vivo">
+    <div class="titulo-painel">
+      <span class="ponto-status" id="ponto-status"></span>
+      Atividade ao vivo <span id="contador-online"></span>
+    </div>
+    <ul id="lista-eventos">
+      <li>Aguardando eventos em tempo real (WebSocket)...</li>
+    </ul>
   </div>
+
+  <h2 style="font-family: var(--fonte-marquee); letter-spacing: 0.03em; font-size: 1.5rem;">Em destaque</h2>
+  {% if destaques %}
+    <div class="grade-catalogo">
+      {% for conteudo in destaques %}
+        <div class="cartao">
+          <span class="selo-tipo">{{ conteudo.__class__.__name__ }}</span>
+          <h3>{{ conteudo.titulo }}</h3>
+          <p class="meta">{{ conteudo.ano }} &middot; {{ conteudo.genero }}</p>
+          <span class="avaliacao">&#9733; {{ conteudo.avaliacao }}</span>
+          <div class="acoes">
+            <a class="botao botao-fantasma botao-pequeno" href="{{ url_for('catalogo.detalhe', conteudo_id=conteudo.id) }}">Ver detalhes</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vazio">
+      Nenhum conteúdo cadastrado ainda.
+      {% if usuario_logado %}<br /><a href="{{ url_for('catalogo.novo') }}">Adicionar o primeiro título</a>{% endif %}
+    </div>
+  {% endif %}
 {% endblock %}

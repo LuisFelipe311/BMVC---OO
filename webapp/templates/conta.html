@@ -26,7 +26,7 @@
 
   <h2 style="font-family: var(--fonte-marquee); letter-spacing: 0.03em; font-size: 1.4rem;">Meus favoritos</h2>
   {% if favoritos %}
-    <div class="grade-catalogo">
+    <div class="grade-catalogo" style="margin-bottom: 2rem;">
       {% for conteudo in favoritos %}
         <div class="cartao">
           <span class="selo-tipo">{{ conteudo.__class__.__name__ }}</span>
@@ -39,6 +39,24 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="vazio">Você ainda não favoritou nenhum título.</div>
+    <div class="vazio" style="margin-bottom: 2rem;">Você ainda não favoritou nenhum título.</div>
+  {% endif %}
+
+  <h2 style="font-family: var(--fonte-marquee); letter-spacing: 0.03em; font-size: 1.4rem;">Recomendados para você</h2>
+  {% if recomendados %}
+    <div class="grade-catalogo">
+      {% for conteudo in recomendados %}
+        <div class="cartao">
+          <span class="selo-tipo">{{ conteudo.__class__.__name__ }}</span>
+          <h3>{{ conteudo.titulo }}</h3>
+          <p class="meta">{{ conteudo.ano }} &middot; {{ conteudo.genero }}</p>
+          <div class="acoes">
+            <a class="botao botao-fantasma botao-pequeno" href="{{ url_for('catalogo.detalhe', conteudo_id=conteudo.id) }}">Ver</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="vazio">Nenhuma recomendação disponível ainda.</div>
   {% endif %}
 {% endblock %}

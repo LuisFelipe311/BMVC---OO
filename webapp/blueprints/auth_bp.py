@@ -1,6 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
-from ..extensions import servico
+from ..auth import usuario_atual
+from ..extensions import hub, servico
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
@@ -37,6 +38,7 @@ def registro():
 
     usuario = servico.registrar_usuario(nome, email, genero_favorito, senha)
     session["usuario_id"] = usuario.id
+    hub.broadcast("novo_usuario", {"nome": usuario.nome})
     flash(f"Bem-vindo(a), {usuario.nome}! Sua conta foi criada.", "sucesso")
     return redirect(url_for("home.index"))
 
@@ -55,6 +57,7 @@ def login():
         return render_template("auth/login.html")
 
     session["usuario_id"] = usuario.id
+    hub.broadcast("login", {"nome": usuario.nome})
     flash(f"Bem-vindo(a) de volta, {usuario.nome}!", "sucesso")
     return redirect(url_for("home.index"))
 

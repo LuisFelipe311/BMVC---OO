@@ -45,9 +45,12 @@
   </main>
 
   <footer class="rodape">
-    StreamFlix &mdash; projeto acadêmico BMVC (Streaming-OO) &middot; Nível 3: login e área restrita
+    StreamFlix &mdash; projeto acadêmico BMVC (Streaming-OO) &middot; Flask + WebSocket nativo
   </footer>
 
-  <script src="{{ url_for('static', filename='js/relogio.js') }}"></script>
+  <script>
+    window.STREAMFLIX_WS_PORTA = {{ ws_porta }};
+  </script>
+  <script src="{{ url_for('static', filename='js/websocket.js') }}"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Controle de acesso baseado em sessão (Nível 3 do rubric: login e página restrita)."""
+"""Controle de acesso baseado em sessão (Nível 3/4 do rubric: login e página restrita)."""
 
 from functools import wraps
 
@@ -20,7 +20,7 @@ def login_required(view):
     @wraps(view)
     def wrapper(*args, **kwargs):
         if usuario_atual() is None:
-            return redirect(url_for("auth.login"))
+            return redirect(url_for("auth.login", proximo=None))
         return view(*args, **kwargs)
 
     return wrapper

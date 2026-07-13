@@ -43,13 +43,13 @@
              value="{{ dados.get('avaliacao', conteudo.avaliacao if conteudo else '') }}" />
     </div>
 
-    <div class="campo">
+    <div class="campo" id="campo-duracao">
       <label for="duracao_minutos">Duração (minutos, apenas para Filme)</label>
       <input type="number" id="duracao_minutos" name="duracao_minutos"
              value="{{ dados.get('duracao_minutos', conteudo.duracao_minutos if conteudo and conteudo.__class__.__name__ == 'Filme' else '') }}" />
     </div>
 
-    <div class="campo">
+    <div class="campo" id="campo-diretor">
       <label for="diretor">Diretor (apenas para Documentário)</label>
       <input type="text" id="diretor" name="diretor"
              value="{{ dados.get('diretor', conteudo.diretor if conteudo and conteudo.__class__.__name__ == 'Documentario' else '') }}" />

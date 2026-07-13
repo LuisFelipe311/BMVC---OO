@@ -3,7 +3,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from streaming.Models import Documentario, Episodio, Filme, Serie
 
 from ..auth import login_required, usuario_atual
-from ..extensions import servico
+from ..extensions import hub, servico
 
 bp = Blueprint("catalogo", __name__, url_prefix="/catalogo")
 
@@ -90,6 +90,7 @@ def novo():
         conteudo = Serie(dados["titulo"], dados["ano"], dados["genero"], dados["avaliacao"])
 
     servico.adicionar_conteudo(conteudo)
+    hub.broadcast("novo_conteudo", {"titulo": conteudo.titulo})
     flash(f'"{conteudo.titulo}" adicionado ao catálogo.', "sucesso")
     return redirect(url_for("catalogo.listar"))
 
@@ -129,7 +130,7 @@ def editar(conteudo_id):
         return render_template("catalogo/form.html", conteudo=conteudo, dados={})
 
     dados = _ler_dados_formulario()
-    dados["tipo"] = type(conteudo).__name__
+    dados["tipo"] = type(conteudo).__name__  # tipo não é editável após criação
     erros = _validar_dados(dados)
     if erros:
         for erro in erros:
@@ -141,6 +142,7 @@ def editar(conteudo_id):
         conteudo.diretor = dados["diretor"]
         servico.repositorio.atualizar_conteudo(conteudo)
 
+    hub.broadcast("conteudo_atualizado", {"titulo": conteudo.titulo})
     flash(f'"{conteudo.titulo}" atualizado.', "sucesso")
     return redirect(url_for("catalogo.detalhe", conteudo_id=conteudo.id))
 
@@ -153,6 +155,7 @@ def excluir(conteudo_id):
         abort(404)
     titulo = conteudo.titulo
     servico.remover_conteudo(conteudo)
+    hub.broadcast("conteudo_removido", {"titulo": titulo})
     flash(f'"{titulo}" removido do catálogo.', "sucesso")
     return redirect(url_for("catalogo.listar"))
 
@@ -165,6 +168,7 @@ def favoritar(conteudo_id):
         abort(404)
     usuario = usuario_atual()
     servico.favoritar(usuario, conteudo)
+    hub.broadcast("favorito_adicionado", {"usuario": usuario.nome, "titulo": conteudo.titulo})
     flash(f'"{conteudo.titulo}" adicionado aos favoritos.', "sucesso")
     return redirect(url_for("catalogo.detalhe", conteudo_id=conteudo_id))
 
@@ -177,6 +181,7 @@ def desfavoritar(conteudo_id):
         abort(404)
     usuario = usuario_atual()
     servico.desfavoritar(usuario, conteudo)
+    hub.broadcast("favorito_removido", {"usuario": usuario.nome, "titulo": conteudo.titulo})
     flash(f'"{conteudo.titulo}" removido dos favoritos.', "sucesso")
     return redirect(url_for("catalogo.detalhe", conteudo_id=conteudo_id))
 
@@ -189,5 +194,6 @@ def reproduzir(conteudo_id):
         abort(404)
     usuario = usuario_atual()
     resultado = servico.reproduzir_para(usuario, conteudo)
+    hub.broadcast("reproducao", {"usuario": usuario.nome, "titulo": conteudo.titulo})
     flash(resultado, "sucesso")
     return redirect(url_for("catalogo.detalhe", conteudo_id=conteudo_id))

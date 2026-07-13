@@ -36,11 +36,6 @@
         <button class="botao botao-perigo" type="submit">Excluir</button>
       </form>
     </div>
-  {% else %}
-    <p style="color: var(--texto-secundario); margin-bottom: 1.75rem;">
-      <a href="{{ url_for('auth.login') }}" style="color: var(--destaque);">Entre na sua conta</a>
-      para favoritar, reproduzir ou editar este título.
-    </p>
   {% endif %}
 
   {% if conteudo.__class__.__name__ == "Serie" %}
@@ -48,7 +43,7 @@
     {% if conteudo.episodios %}
       <table class="tabela" style="margin-bottom: 1.5rem;">
         <thead>
-          <tr><th>#</th><th>Título</th><th>Duração</th></tr>
+          <tr><th>#</th><th>Título</th><th>Duração</th><th>Status</th></tr>
         </thead>
         <tbody>
           {% for ep in conteudo.episodios %}
@@ -56,6 +51,7 @@
               <td>{{ ep.numero }}</td>
               <td>{{ ep.titulo }}</td>
               <td>{{ ep.duracao_minutos }} min</td>
+              <td>{{ "Assistido" if ep.assistido else "Pendente" }}</td>
             </tr>
           {% endfor %}
         </tbody>

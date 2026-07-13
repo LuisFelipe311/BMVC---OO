@@ -1,4 +1,4 @@
-"""Instâncias compartilhadas entre os blueprints: o serviço de domínio e o hub WebSocket."""
+
 
 import os
 

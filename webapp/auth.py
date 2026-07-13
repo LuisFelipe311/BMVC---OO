@@ -1,4 +1,4 @@
-"""Controle de acesso baseado em sessão (Nível 3/4 do rubric: login e página restrita)."""
+
 
 from functools import wraps
 

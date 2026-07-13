@@ -1,14 +1,3 @@
-"""
-Servidor WebSocket mínimo, implementado apenas com a biblioteca padrão do
-Python (socket, hashlib, base64, threading, struct, json).
-
-Cobre o requisito do Nível 4 do rubric BMVC: comunicação WebSocket para
-atualização assíncrona de dados em página e em tempo real. Roda em uma porta
-própria (separada do Flask), em uma thread daemon, e expõe um método
-`broadcast(evento, dados)` usado pelo restante da aplicação para notificar
-todos os clientes conectados sempre que algo relevante acontece (novo
-conteúdo, novo usuário, favorito alterado, reprodução iniciada etc.).
-"""
 
 from __future__ import annotations
 

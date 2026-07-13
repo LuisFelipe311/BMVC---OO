@@ -1,4 +1,4 @@
-"""App factory do StreamFlix (front-end web do projeto Streaming-OO)."""
+
 
 import os
 

@@ -1,15 +1,3 @@
-"""
-Ponto de entrada do StreamFlix (front-end web do projeto Streaming-OO).
-
-Sobe dois servidores:
-  - Flask, servindo as páginas HTML/TPL em http://localhost:5000
-  - WebSocket nativo (stdlib), em ws://localhost:8765, para atualizações em
-    tempo real (Nível 4 do rubric BMVC)
-
-Uso:
-    python run.py
-"""
-
 from webapp.app import create_app
 from webapp.extensions import hub
 
